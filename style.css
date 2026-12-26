@@ -1,377 +1,1074 @@
-/* Thiết lập font chữ, màu sắc cơ bản cho toàn bộ trang */
+/* ==========================================================================
+   DESIGN TOKENS — Giữ tông Navy + Xanh dương chuyên nghiệp, hiện đại hơn
+   ========================================================================== */
+:root {
+    --navy-950: #132032;
+    --navy-900: #1b2c42;
+    --navy-800: #253b56;
+    --navy-700: #334e6f;
+
+    --accent-600: #0284c7;
+    --accent-500: #0ea5e9;
+    --accent-400: #38bdf8;
+    --accent-100: #e0f2fe;
+    --accent-50: #f0f9ff;
+
+    --emerald-600: #059669;
+    --emerald-50: #ecfdf5;
+
+    --bg-page: #f5f7fb;
+    --bg-card: #ffffff;
+    --border-subtle: #e2e8f0;
+    --border-hover: #cbd5e1;
+
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.12);
+
+    --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   BASE & RESET
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+}
+
 body {
-    font-family: 'Montserrat', sans-serif; /* Sử dụng Montserrat làm font chính */
+    font-family: var(--font-sans);
     margin: 0;
     padding: 0;
-    background-color: #f4f7f6; /* Nền xám nhạt */
-    color: #333;
-    line-height: 1.7; /* Tăng chiều cao dòng cho dễ đọc */
-    scroll-behavior: smooth; /* Cuộn mượt khi nhấp vào liên kết điều hướng */
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Kiểu dáng chung cho các heading */
-h1, h2, h3, h4, h5, h6 {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600; /* Làm đậm hơn cho tiêu đề */
-    color: #2c3e50; /* Màu tiêu đề đậm */
+h1, h2, h3, h4 {
+    margin: 0;
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.3;
 }
 
-/* Kiểu dáng chung cho đoạn văn bản, danh sách */
-p, ul, li, span {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 400; /* Font weight bình thường cho văn bản */
-    color: #333; /* Màu chữ mặc định */
+p {
+    margin: 0 0 12px;
+    color: var(--text-secondary);
 }
 
-
-.container {
-    max-width: 900px; /* Chiều rộng tối đa của nội dung */
-    margin: 0 auto; /* Căn giữa */
-    padding: 0 20px; /* Khoảng đệm hai bên */
+p:last-child {
+    margin-bottom: 0;
 }
 
-/* Các kiểu dáng chung cho card/box nội dung */
-.card {
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    padding: 25px;
-    margin-bottom: 25px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card:hover {
-    transform: translateY(-5px); /* Hiệu ứng nâng nhẹ khi di chuột */
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-/* Kiểu dáng liên kết chung */
 a {
-    color: #007bff; /* Màu xanh dương cho liên kết */
+    color: var(--accent-600);
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 a:hover {
-    color: #0056b3; /* Màu xanh đậm hơn khi di chuột */
-    text-decoration: underline;
+    color: var(--navy-800);
 }
 
-/* PHẦN ĐẦU TRANG */
+code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background-color: #f1f5f9;
+    color: var(--navy-800);
+    padding: 2px 6px;
+    border-radius: 5px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+/* ==========================================================================
+   CARDS & COMMON COMPONENTS
+   ========================================================================== */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 26px 28px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-hover);
+}
+
+.styled-list {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    color: var(--text-secondary);
+}
+
+.styled-list li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.styled-list li:last-child {
+    margin-bottom: 0;
+}
+
+.styled-list li strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.org-name {
+    font-weight: 600;
+    color: var(--navy-700);
+    font-size: 0.98rem;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
 .hero-section {
-    background-color: #2c3e50; /* Xám xanh đậm */
-    color: #ffffff;
-    padding: 70px 0 30px; /* Điều chỉnh padding trên dưới */
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     position: relative;
-    z-index: 1; /* Đảm bảo nằm trên các phần khác */
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+    color: #ffffff;
+    padding: 64px 0 46px;
+    text-align: center;
+}
+
+.hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.12), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: auto, auto, 36px 36px, 36px 36px;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-wrapper {
+    display: inline-block;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-400), rgba(255, 255, 255, 0.25));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    margin-bottom: 18px;
 }
 
 .profile-photo {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%; /* Ảnh tròn */
-    border: 6px solid #87ceeb; /* Viền màu xanh nhạt */
-    object-fit: cover; /* Đảm bảo ảnh vừa khung */
-    margin-bottom: 20px;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    display: block;
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 18%;
+    border: 3px solid var(--navy-950);
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 14px;
 }
 
 .hero-section h1 {
-    margin: 0 0 8px;
-    font-size: 3.2em; /* Kích thước tên */
-    font-weight: 700;
+    color: #ffffff;
+    font-size: 2.75rem;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: #ffffff; /* Đảm bảo tên màu trắng */
+    margin-bottom: 10px;
 }
 
 .tagline {
-    font-size: 1.3em;
+    font-size: 1.12rem;
+    color: #e2e8f0;
     font-weight: 400;
-    margin-bottom: 10px;
-    color: #e0e0e0;
+    margin-bottom: 6px;
 }
 
 .university {
-    font-size: 1.1em;
-    font-weight: 300;
-    margin-bottom: 25px;
-    color: #d0d0d0;
-    text-transform: uppercase; /* Chữ hoa cho tên trường */
+    font-size: 0.96rem;
+    color: #94a3b8;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
 }
 
-/* Kiểu dáng cho phần thông tin liên hệ (hàng dọc) */
-.contact-info {
-    display: flex; /* Dùng flexbox */
-    flex-direction: column; /* Xếp các mục theo hàng dọc */
-    align-items: flex-start; /* Căn giữa các mục theo chiều ngang */
-    gap: 10px; /* Khoảng cách giữa các mục liên hệ */
-    margin-top: 25px; /* Khoảng cách từ University tagline */
-    width: 100%; /* <-- THÊM DÒNG NÀY ĐỂ NÓ CHIẾM ĐỦ CHIỀU RỘNG TRONG CONTAINER CỦA NÓ */
-    max-width: 350px; /* <-- THÊM DÒNG NÀY ĐỂ GIỚI HẠN CHIỀU RỘNG CỦA KHỐI contact-info, NẾU KHÔNG NÓ SẼ TRÀN HẾT RA */
-    margin-left: auto; /* <-- THÊM DÒNG NÀY ĐỂ CĂN GIỮA KHỐI contact-info */
-    margin-right: auto; /* <-- THÊM DÒNG NÀY ĐỂ CĂN GIỮA KHỐI contact-info */
+.university i {
+    color: var(--accent-400);
+    margin-right: 6px;
 }
 
-.contact-item {
-    font-size: 1.05em;
-    display: flex; /* Dùng flexbox cho từng mục (icon và text) */
-    align-items: center; /* Căn giữa icon và text */
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
 }
 
-.contact-info i {
-    margin-right: 10px; /* Tăng khoảng cách giữa icon và text */
-    color: #87ceeb; /* Màu icon */
-    font-size: 1.1em; /* Kích thước icon lớn hơn một chút */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.94rem;
+    cursor: pointer;
 }
 
-.contact-info a, .contact-info span {
-    color: #e0e0e0; /* Màu chữ cho link và text */
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.contact-info a:hover {
+.btn-primary {
+    background-color: var(--accent-500);
     color: #ffffff;
-    text-decoration: underline;
+    box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
 }
 
+.btn-primary:hover {
+    background-color: var(--accent-400);
+    color: var(--navy-950);
+    transform: translateY(-1px);
+}
 
-/* THANH ĐIỀU HƯỚNG */
+.btn-outline {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+}
+
+.contact-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    font-size: 0.88rem;
+}
+
+.contact-chip i {
+    color: var(--accent-400);
+    font-size: 0.95rem;
+}
+
+a.contact-chip:hover {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   STICKY NAVIGATION BAR
+   ========================================================================== */
 .navbar {
-    background-color: #34495e; /* Màu đậm hơn cho navbar */
-    padding: 12px 0;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-    position: sticky; /* Sticky navbar */
+    position: sticky;
     top: 0;
     z-index: 1000;
+    background: rgba(27, 44, 66, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
 }
 
 .navbar ul {
     list-style: none;
-    padding: 0;
     margin: 0;
-    display: flex; /* Dùng flexbox để căn chỉnh các mục */
+    padding: 10px 0;
+    display: flex;
     justify-content: center;
-    gap: 30px; /* Khoảng cách giữa các mục */
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
 }
 
-.navbar ul li a {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 1.05em;
-    padding: 8px 15px;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
+.navbar ul::-webkit-scrollbar {
+    display: none;
 }
 
-.navbar ul li a:hover,
-.navbar ul li a.active { /* Thêm class 'active' nếu bạn muốn highlight mục đang xem */
-    background-color: #007bff;
+.navbar ul li {
+    flex-shrink: 0;
 }
 
-/* NỘI DUNG CHÍNH (MAIN) */
-main {
-    padding: 40px 0;
-}
-
-section {
-    margin-bottom: 40px;
-}
-
-section h2 {
-    /* Đã định nghĩa font chung ở trên */
-    font-size: 2.2em;
-    margin-bottom: 25px;
-    border-bottom: 3px solid #007bff;
-    padding-bottom: 10px;
+.navbar .nav-link {
     display: inline-block;
-    font-weight: 600;
+    color: #cbd5e1;
+    font-weight: 500;
+    font-size: 0.92rem;
+    padding: 7px 15px;
+    border-radius: var(--radius-pill);
 }
 
-section h2 i {
-    margin-right: 12px;
-    color: #007bff;
+.navbar .nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
 }
 
-/* CÁC PHẦN CỤ THỂ */
-
-/* Phần Về tôi */
-#about p {
-    font-size: 1.1em;
-    line-height: 1.8;
-    margin-bottom: 15px;
+.navbar .nav-link.active {
+    color: #ffffff;
+    background: var(--accent-600);
 }
 
-#about p:last-child {
+/* ==========================================================================
+   MAIN SECTIONS
+   ========================================================================== */
+main {
+    padding: 44px 0 64px;
+}
+
+.section {
+    margin-bottom: 48px;
+}
+
+.section:last-child {
     margin-bottom: 0;
 }
 
-
-/* Phần Học vấn, Kinh nghiệm, Hoạt động */
-.edu-item, .exp-item, .activity-item {
-    padding: 20px 25px;
-    border-left: 5px solid #007bff; /* Đường viền bên trái */
+.section-header {
     margin-bottom: 20px;
 }
 
-.edu-item h3, .exp-item h3, .activity-item h3 {
-    margin-top: 0;
-    color: #007bff;
-    font-size: 1.5em;
-    margin-bottom: 5px;
+.section-header h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 1.65rem;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--accent-500);
 }
 
-.edu-item p strong, .exp-item p strong, .activity-item p strong {
-    color: #495057; /* Màu đậm hơn cho tên tổ chức */
+.section-header h2 i {
+    color: var(--accent-600);
+    font-size: 1.3rem;
 }
 
-.edu-item ul, .exp-item ul, .activity-item ul {
-    list-style-type: disc;
-    margin-left: 25px;
-    padding: 0;
-    font-size: 0.95em;
+/* ==========================================================================
+   ABOUT & QUICK STATS
+   ========================================================================== */
+.about-card p {
+    font-size: 1rem;
+    color: var(--text-secondary);
 }
 
-.edu-item ul li, .exp-item ul li, .activity-item ul li {
-    margin-bottom: 8px;
+.about-card strong {
+    color: var(--navy-900);
 }
 
-/* Phần Kỹ năng */
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.highlight-stat {
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.2;
+}
+
+.stat-value small {
+    font-size: 0.72em;
+    font-weight: 500;
+    color: var(--accent-600);
+}
+
+.stat-label {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   EDUCATION
+   ========================================================================== */
+.edu-card {
+    border-left: 4px solid var(--accent-500);
+}
+
+.edu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.edu-top h3 {
+    font-size: 1.25rem;
+    color: var(--navy-900);
+}
+
+.badge-program {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-100);
+    color: var(--accent-600);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.edu-period {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+}
+
+.edu-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.metric-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.metric-pill i {
+    color: var(--accent-600);
+}
+
+.metric-pill--accent {
+    background: var(--accent-50);
+    border-color: #bae6fd;
+}
+
+.metric-pill--link {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.metric-pill--link i {
+    color: var(--accent-400);
+}
+
+.metric-pill--link:hover {
+    background: var(--accent-600);
+    border-color: var(--accent-600);
+    color: #ffffff;
+}
+
+.metric-pill--link:hover i {
+    color: #ffffff;
+}
+
+.honors-block {
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.honors-block h4 {
+    font-size: 0.96rem;
+    color: var(--navy-800);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.honors-block h4 i {
+    color: #d97706;
+}
+
+/* ==========================================================================
+   SKILLS
+   ========================================================================== */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Tự động chia cột */
-    gap: 20px; /* Khoảng cách giữa các box kỹ năng */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
 }
 
 .skills-category {
-    border-left: 5px solid #6c757d; /* Viền xám cho box kỹ năng */
-    padding: 20px 25px;
-    margin-bottom: 0; /* Đã có gap */
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px;
+}
+
+.skill-cat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-50);
+    color: var(--accent-600);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
 }
 
 .skills-category h3 {
-    margin-top: 0;
-    /* Đã định nghĩa font chung ở trên */
-    font-size: 1.3em;
-    margin-bottom: 15px;
+    font-size: 1.08rem;
 }
 
-.skills-category h3 i {
-    margin-right: 8px;
-    color: #6c757d;
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .skill-tag {
     display: inline-block;
-    background-color: #007bff;
-    color: #ffffff;
-    padding: 8px 15px;
-    margin: 6px 6px 6px 0; /* Khoảng cách giữa các tag */
-    border-radius: 20px;
-    font-size: 0.85em;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.83rem;
     font-weight: 500;
-    white-space: normal; /* Ngăn không cho chữ xuống dòng trong tag */
+    background: #f1f5f9;
+    color: var(--navy-800);
+    border: 1px solid #e2e8f0;
 }
 
-/* Phần Dự án */
-.project-item {
-    padding: 20px 25px;
-    border-left: 5px solid #28a745; /* Viền xanh lá cây cho dự án */
-    margin-bottom: 20px;
-}
-
-.project-item h3 {
-    margin-top: 0;
-    color: #007bff;
-    font-size: 1.5em;
-    margin-bottom: 5px;
-}
-
-.project-meta {
-    font-style: italic;
-    color: #6c757d;
-    font-size: 0.9em;
-    margin-bottom: 10px;
-}
-
-.project-links a {
-    display: inline-block;
-    margin-right: 20px;
+.skill-tag--primary {
+    background: var(--accent-50);
+    color: var(--accent-600);
+    border-color: #bae6fd;
     font-weight: 600;
 }
 
-.project-links a i {
-    margin-right: 5px;
+/* ==========================================================================
+   PROJECTS
+   ========================================================================== */
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-/* PHẦN CHÂN TRANG */
-footer {
-    text-align: center;
-    padding: 25px;
-    background-color: #2c3e50;
+.project-card {
+    border-left: 4px solid var(--navy-700);
+}
+
+.project-card--featured {
+    border-left: 4px solid var(--accent-500);
+}
+
+.project-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.badge-featured {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-50);
+    color: var(--accent-600);
+    border: 1px solid #bae6fd;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.project-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+}
+
+.project-card h3 {
+    font-size: 1.24rem;
+    color: var(--navy-900);
+    margin-bottom: 4px;
+}
+
+.project-meta {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.project-summary {
+    font-size: 0.96rem;
+    color: var(--text-primary);
+}
+
+.project-bullets {
+    margin-bottom: 16px;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 14px 0 16px;
+}
+
+.tech-tags span {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: var(--navy-700);
+    border: 1px solid #e2e8f0;
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.btn-link--github {
+    background: var(--navy-900);
     color: #ffffff;
-    margin-top: 50px;
-    font-size: 0.9em;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* RESPONSIVE DESIGN */
-@media (max-width: 768px) {
+.btn-link--github:hover {
+    background: var(--accent-600);
+    color: #ffffff;
+}
+
+.btn-link--drive {
+    background: var(--bg-page);
+    color: var(--navy-800);
+    border: 1px solid var(--border-subtle);
+}
+
+.btn-link--drive:hover {
+    background: var(--accent-50);
+    border-color: var(--accent-400);
+    color: var(--accent-600);
+}
+
+/* Secondary Projects Collapsible */
+.other-projects-wrapper {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.btn-expand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--navy-900);
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-hover);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.btn-expand:hover {
+    border-color: var(--accent-500);
+    color: var(--accent-600);
+    background: var(--accent-50);
+    transform: translateY(-1px);
+}
+
+.btn-expand .chevron-icon {
+    transition: transform 0.25s ease;
+    font-size: 0.85rem;
+}
+
+.btn-expand[aria-expanded="true"] {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: #ffffff;
+}
+
+.btn-expand[aria-expanded="true"] .chevron-icon {
+    transform: rotate(180deg);
+}
+
+.other-projects-panel {
+    margin-top: 20px;
+    text-align: left;
+    animation: fadeSlideDown 0.28s ease;
+}
+
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.other-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.mini-project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px;
+    border-top: 3px solid var(--navy-700);
+}
+
+.mini-project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.mini-project-card h3 {
+    font-size: 1.06rem;
+}
+
+.mini-project-card p {
+    font-size: 0.9rem;
+}
+
+.mini-project-card .project-actions {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+/* ==========================================================================
+   EXPERIENCE TIMELINE
+   ========================================================================== */
+.timeline {
+    position: relative;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: #cbd5e1;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent-500);
+    border: 3px solid var(--bg-page);
+    box-shadow: 0 0 0 2px var(--accent-500);
+}
+
+.timeline-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.timeline-head h3 {
+    font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   CERTIFICATES
+   ========================================================================== */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.cert-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid var(--accent-500);
+}
+
+.cert-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-50);
+    color: var(--accent-600);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+}
+
+.cert-card h3 {
+    font-size: 1.04rem;
+    margin-bottom: 6px;
+}
+
+.cert-issuer {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy-700);
+    margin-bottom: 4px;
+}
+
+.cert-meta {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+footer {
+    background: var(--navy-950);
+    color: #cbd5e1;
+    padding: 26px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+footer p {
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+.back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: #bae6fd;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.back-to-top:hover {
+    background: var(--accent-600);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 820px) {
+    .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .skills-grid,
+    .other-projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-section {
+        padding: 46px 0 34px;
+    }
+    .profile-photo {
+        width: 124px;
+        height: 124px;
+    }
     .hero-section h1 {
-        font-size: 2.5em;
+        font-size: 2rem;
     }
     .tagline {
-        font-size: 1.1em;
+        font-size: 1rem;
     }
-    .university {
-        font-size: 0.9em;
-    }
-    /* contact-info đã được làm responsive hàng dọc mặc định */
     .navbar ul {
-        flex-direction: column; /* Menu dọc trên mobile */
-        gap: 10px;
+        justify-content: flex-start;
+        padding: 8px 4px;
     }
-    .navbar ul li a {
-        padding: 10px;
+    .navbar .nav-link {
+        padding: 6px 12px;
+        font-size: 0.86rem;
     }
     main {
-        padding: 20px 0;
-    }
-    section h2 {
-        font-size: 1.8em;
-        margin-bottom: 20px;
+        padding: 32px 0 48px;
     }
     .card {
         padding: 20px;
     }
-    .skills-grid {
-        grid-template-columns: 1fr; /* Một cột trên mobile */
+    .section-header h2 {
+        font-size: 1.42rem;
+    }
+    .timeline {
+        padding-left: 18px;
+    }
+    .timeline::before {
+        left: 4px;
+    }
+    .timeline-item::before {
+        left: -19px;
+        width: 12px;
+        height: 12px;
+    }
+    .footer-content {
+        justify-content: center;
+        text-align: center;
     }
 }
 
-@media (max-width: 480px) {
-    .hero-section {
-        padding: 50px 0 20px;
+/* ==========================================================================
+   PRINT SUPPORT
+   ========================================================================== */
+@media print {
+    .navbar,
+    .hero-actions,
+    .btn-expand,
+    .back-to-top {
+        display: none !important;
     }
-    .profile-photo {
-        width: 120px;
-        height: 120px;
+    body {
+        background: #ffffff;
     }
-    .hero-section h1 {
-        font-size: 2em;
-    }
-    .tagline {
-        font-size: 1em;
-    }
-    .university {
-        font-size: 0.8em;
-    }
-    .skill-tag {
-        padding: 6px 10px;
-        font-size: 0.8em;
+    .card {
+        box-shadow: none;
+        break-inside: avoid;
     }
 }

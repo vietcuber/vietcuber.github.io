@@ -1,328 +1,643 @@
 <!DOCTYPE html>
-
-<head>
-    <link rel="stylesheet" href="style.css">
-</head>
-
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nguyễn Việt Anh - CV </title>
+    <meta name="description" content="Nguyễn Việt Anh — Sinh viên năm 4 Kỹ thuật Điện tử – Viễn thông (Chương trình Tài năng), Đại học Bách khoa Hà Nội. Định hướng Kỹ sư Lập trình Nhúng (STM32, ESP32, FreeRTOS, C/C++).">
+    <meta property="og:title" content="Nguyễn Việt Anh — Embedded Software Engineer Portfolio">
+    <meta property="og:description" content="Hồ sơ & dự án Lập trình Nhúng: Logic Analyzer 8 kênh STM32F1, thiết bị quan trắc không khí ESP32, CPA 3.84/4.0 ĐH Bách khoa Hà Nội.">
+    <meta property="og:image" content="profile.jpg">
+    <meta property="og:type" content="website">
+    <title>Nguyễn Việt Anh — Lập trình Nhúng | CV & Portfolio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body id="top">
     <header class="hero-section">
-        <div class="container">
-            <img src="profile.jpg" alt="Nguyễn Việt Anh" class="profile-photo">
+        <div class="hero-bg-grid" aria-hidden="true"></div>
+        <div class="container hero-content">
+            <div class="avatar-wrapper">
+                <img src="profile.jpg" alt="Ảnh đại diện Nguyễn Việt Anh" class="profile-photo">
+            </div>
+
+            <div class="hero-badge">
+                <i class="fas fa-microchip"></i>
+                <span>Định hướng Kỹ sư Lập trình Nhúng</span>
+            </div>
 
             <h1>Nguyễn Việt Anh</h1>
-            <p class="tagline">Sinh viên năm 4 ngành Kĩ thuật Điện tử - Viễn thông</p>
-            <p class="tagline">Định hướng Lập trình nhúng</p>
-            <p class="university">ĐẠI HỌC BÁCH KHOA HÀ NỘI</p>
+            <p class="tagline">Sinh viên năm 4 ngành Kỹ thuật Điện tử – Viễn thông (Lớp Tài năng)</p>
+            <p class="university">
+                <i class="fas fa-university"></i>
+                Đại học Bách khoa Hà Nội (HUST)
+            </p>
 
-            <div class="contact-info">
-                <div class="contact-item">
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-code-branch"></i> Xem dự án nổi bật
+                </a>
+                <a href="https://drive.google.com/file/d/1Iiw6_1tRF3Qx2M99utEM35j3PvOK3M0s/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    <i class="fas fa-file-pdf"></i> Bảng điểm PDF
+                </a>
+            </div>
+
+            <div class="contact-bar">
+                <a href="mailto:nvietanh28@gmail.com" class="contact-chip">
                     <i class="fas fa-envelope"></i>
-                    <a href="mailto:anh.nv233260@sis.hust.edu.vn">anh.nv233260@sis.hust.edu.vn</a>
-                </div>
-                <div class="contact-item">
-                    <i class="fab fa-linkedin"></i>
-                    <a href="https://www.linkedin.com/in/nguyen-viet-anh-15b46629b/" target="_blank">LinkedIn Profile</a>
-                </div>
-                <div class="contact-item">
-                    <i class="fab fa-github"></i>
-                    <a href="https://github.com/vietcuber" target="_blank">GitHub Profile</a>
-                </div>
-                <div class="contact-item">
+                    <span>nvietanh28@gmail.com</span>
+                </a>
+                <a href="tel:0866966006" class="contact-chip">
                     <i class="fas fa-phone"></i>
-                    <span>0866966006</span> </div>
-                <div class="contact-item">
+                    <span>0866 966 006</span>
+                </a>
+                <a href="https://github.com/vietcuber" target="_blank" rel="noopener noreferrer" class="contact-chip">
+                    <i class="fab fa-github"></i>
+                    <span>github.com/vietcuber</span>
+                </a>
+                <a href="https://www.linkedin.com/in/nguyen-viet-anh-15b46629b/" target="_blank" rel="noopener noreferrer" class="contact-chip">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <span class="contact-chip contact-chip--static">
                     <i class="fas fa-map-marker-alt"></i>
                     <span>Hà Nội, Việt Nam</span>
-                </div>
+                </span>
             </div>
+        </div>
     </header>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Điều hướng chính">
         <div class="container">
             <ul>
-                <li><a href="#about">Về tôi</a></li>
-                <li><a href="#education">Học vấn</a></li>
-                <li><a href="#skills">Kỹ năng</a></li>
-                <li><a href="#projects">Dự án</a></li>
-                <li><a href="#experience">Kinh nghiệm</a></li>
-                <li><a href="#activities">Hoạt động</a></li>
+                <li><a href="#about" class="nav-link">Về tôi</a></li>
+                <li><a href="#education" class="nav-link">Học vấn</a></li>
+                <li><a href="#skills" class="nav-link">Kỹ năng</a></li>
+                <li><a href="#projects" class="nav-link">Dự án</a></li>
+                <li><a href="#experience" class="nav-link">Kinh nghiệm</a></li>
+                <li><a href="#certificates" class="nav-link">Chứng chỉ</a></li>
             </ul>
         </div>
     </nav>
 
     <main class="container">
+        <!-- VỀ TÔI -->
+        <section id="about" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-user"></i> Về tôi</h2>
+            </div>
 
-        <section id="about">
-            <h2><i class="fas fa-user"></i> Về tôi</h2>
-            <p>Tôi là Nguyễn Việt Anh, sinh viên năm 4 lớp Tài năng Kĩ thuật Điện tử - Viễn thông K68 tại Đại học Bách khoa Hà Nội. Với định hướng trở thành kĩ sư lập trình nhúng.</p>
-            <p>Tôi đang tìm kiếm một vị trí thực tập mà ở đó tôi có thể áp dụng kiến ​​thức học thuật, phát triển kỹ năng thực tiễn và đóng góp vào các dự án kỹ thuật đổi mới.</p>
+            <div class="card about-card">
+                <p>
+                    Tôi là <strong>Nguyễn Việt Anh</strong>, sinh viên năm 4 lớp Tài năng Kỹ thuật Điện tử – Viễn thông K68 tại <strong>Đại học Bách khoa Hà Nội</strong>, định hướng phát triển chuyên sâu trở thành <strong>Kỹ sư Lập trình Nhúng (Embedded Software Engineer)</strong>.
+                </p>
+                <p>
+                    Tôi có nền tảng về C/C++, vi điều khiển (STM32, ESP32), kiến thức và các kĩ năng lập trình nhúng. Tôi đang tìm kiếm cơ hội thực tập để áp dụng kiến thức vào bài toán thực tế, học hỏi từ đội ngũ giàu kinh nghiệm và đóng góp vào các sản phẩm kỹ thuật chất lượng cao.
+                </p>
+
+                <div class="highlights-grid">
+                    <div class="highlight-stat">
+                        <span class="stat-value">3.84<small>/4.0</small></span>
+                        <span class="stat-label">CPA tích lũy</span>
+                    </div>
+                    <div class="highlight-stat">
+                        <span class="stat-value">5<small> kỳ</small></span>
+                        <span class="stat-label">Học bổng KKHT</span>
+                    </div>
+                    <div class="highlight-stat">
+                        <span class="stat-value">2<small> năm</small></span>
+                        <span class="stat-label">SV Xuất sắc liên tiếp</span>
+                    </div>
+                    <div class="highlight-stat">
+                        <span class="stat-value">730<small>/990</small></span>
+                        <span class="stat-label">TOEIC (CLC HUST)</span>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <section id="education">
-            <h2><i class="fas fa-graduation-cap"></i> Học vấn</h2>
-            <div class="edu-item card">
-                <h3>Cử nhân Kĩ thuật Điện tử - Viễn thông (Chương trình Tài năng)</h3>
-                <p><strong>ĐẠI HỌC BÁCH KHOA HÀ NỘI</strong></p>
-                <p>Tháng 9/2023 - Dự kiến Tháng 6/2027</p>
-                <ul>
-                    <li>CPA: 3.83 (tính đến 2/2026)</li>
-<<<<<<< HEAD
-                    <li>Bảng điểm: <a href="https://drive.google.com/file/d/1HswbaTo-LbfQtZxmvV10cR1XoJbIzFxM/view?usp=sharing" target="_blank">File PDF</a> (tính đến 2/2026)</li>
-=======
-                    <li>Bảng điểm: <a href="https://drive.google.com/file/d/1Iiw6_1tRF3Qx2M99utEM35j3PvOK3M0s/view?usp=sharing" target="_blank">File PDF</a> (tính đến 2/2026)</li>
->>>>>>> 079018a (Cập nhật link bảng điểm mới, thêm dự án mạch FM, đảo ngược thứ tự dự án)
-                    <li>Thành tích nổi bật:
-                        <ul>
-                            <li>Đạt danh hiệu Sinh viên Xuất sắc, năm học 2024 - 2025 </li>
-                            <li>Học bổng khuyến khích học tập kì 2025.2</li>
-                            <li>Học bổng khuyến khích học tập kì 2025.1</li>
-                            <li>Học bổng khuyến khích học tập kì 2024.1</li>
-                            <li>Học bổng khuyến khích học tập kì 2023.2</li>
-                        </ul>
-                    </li>
-                </ul>
+        <!-- HỌC VẤN -->
+        <section id="education" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-graduation-cap"></i> Học vấn & Thành tích</h2>
             </div>
-            </section>
 
-        <section id="skills">
-            <h2><i class="fas fa-lightbulb"></i> Kỹ năng</h2>
+            <div class="card edu-card">
+                <div class="edu-top">
+                    <div>
+                        <h3>Cử nhân Kỹ thuật Điện tử – Viễn thông <span class="badge-program">Chương trình Tài năng</span></h3>
+                        <p class="org-name">Đại học Bách khoa Hà Nội</p>
+                    </div>
+                    <div class="edu-period">
+                        <i class="far fa-calendar-alt"></i> 09/2023 – Dự kiến 06/2027
+                    </div>
+                </div>
+
+                <div class="edu-metrics">
+                    <span class="metric-pill metric-pill--accent">
+                        <i class="fas fa-chart-line"></i> CPA hiện tại: <strong>3.84 / 4.0</strong>
+                    </span>
+                    <span class="metric-pill">
+                        <i class="fas fa-award"></i> Xếp loại dự kiến: <strong>Xuất sắc</strong>
+                    </span>
+                    <a href="https://drive.google.com/file/d/1Iiw6_1tRF3Qx2M99utEM35j3PvOK3M0s/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="metric-pill metric-pill--link">
+                        <i class="fas fa-file-pdf"></i> Xem bảng điểm PDF
+                    </a>
+                </div>
+
+                <div class="honors-block">
+                    <h4><i class="fas fa-trophy"></i> Khen thưởng & Danh hiệu</h4>
+                    <ul class="styled-list">
+                        <li>
+                            <strong>Danh hiệu Sinh viên Xuất sắc (2 năm liên tiếp):</strong> Năm học 2024 – 2025 và 2025 – 2026.
+                        </li>
+                        <li>
+                            <strong>Học bổng Khuyến khích học tập (5 lần):</strong> Các kỳ 2023.2, 2024.1, 2025.1, 2025.2 và 2026.1.
+                        </li>
+                        <li>
+                            <strong>Nghiên cứu khoa học:</strong> Tham gia Hội nghị Sinh viên Nghiên cứu khoa học lần thứ 43 – Đại học Bách khoa Hà Nội.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- KỸ NĂNG -->
+        <section id="skills" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-microchip"></i> Kỹ năng</h2>
+            </div>
+
             <div class="skills-grid">
-                <div class="skills-category card">
-                    <h3><i class="fas fa-code"></i> Lập trình & Ngôn ngữ</h3>
-                    <span class="skill-tag">C/C++</span>
-                    <span class="skill-tag">Cấu trúc dữ liệu & Giải thuật</span>
-                    <span class="skill-tag">Hướng đối tượng</span>
+                <div class="card skills-category">
+                    <div class="skill-cat-header">
+                        <span class="cat-icon"><i class="fas fa-code"></i></span>
+                        <h3>Lập trình & Nền tảng</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag skill-tag--primary">C / C++</span>
+                        <span class="skill-tag skill-tag--primary">Embedded C</span>
+                        <span class="skill-tag">Cấu trúc dữ liệu & Giải thuật</span>
+                        <span class="skill-tag">Lập trình hướng đối tượng (OOP)</span>
+                    </div>
                 </div>
 
-                <div class="skills-category card">
-                    <h3><i class="fas fa-microchip"></i> Kiến thức lập trình nhúng</h3>
-                    <span class="skill-tag">Embedded C</span>
-                    <span class="skill-tag">ESP32, STM32, Arduino</span>
-                    <span class="skill-tag">UART, I2C, SPI, MQTT</span>
-                    <span class="skill-tag">GPIO, Timer, PWM, ADC/DAC, DMA, NVIC/Interrupts, Watchdog Timer, RTC</span>
-                    <span class="skill-tag">RTOS, Bootloader</span>
-                    <span class="skill-tag">Đọc Schematic, Datasheet, Reference Manual</span>
+                <div class="card skills-category">
+                    <div class="skill-cat-header">
+                        <span class="cat-icon"><i class="fas fa-microchip"></i></span>
+                        <h3>Vi điều khiển & Ngoại vi</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag skill-tag--primary">STM32</span>
+                        <span class="skill-tag skill-tag--primary">ESP32</span>
+                        <span class="skill-tag">Arduino UNO R3</span>
+                        <span class="skill-tag">FreeRTOS</span>
+                        <span class="skill-tag">GPIO</span>
+                        <span class="skill-tag">EXTI / NVIC</span>
+                        <span class="skill-tag">Timer & PWM</span>
+                        <span class="skill-tag">ADC / DAC</span>
+                        <span class="skill-tag">DMA</span>
+                        <span class="skill-tag">Watchdog</span>
+                        <span class="skill-tag">RTC</span>
+                        <span class="skill-tag">UART</span>
+                        <span class="skill-tag">I2C</span>
+                        <span class="skill-tag">SPI</span>
+                        <span class="skill-tag">USB CDC</span>
+                        <span class="skill-tag">MQTT</span>
+                        <span class="skill-tag">Đọc Schematic & Datasheet</span>
+                    </div>
                 </div>
 
-                <div class="skills-category card">
-                    <h3><i class="fas fa-tools"></i> Công cụ & Phần mềm</h3>
-                    <span class="skill-tag">Visual Studio Code</span>
-                    <span class="skill-tag">STM32CubeMX</span>
-                    <span class="skill-tag">Arduino IDE</span>
-                    <span class="skill-tag">Keil C</span>
-                    <span class="skill-tag">Logic Analyzer</span>
-                    <span class="skill-tag">Oscilloscope</span>
-                    <span class="skill-tag">FreeCAD</span>
-                    <span class="skill-tag">Microsoft Office (Word, Excel, PowerPoint)</span> </div>
+                <div class="card skills-category">
+                    <div class="skill-cat-header">
+                        <span class="cat-icon"><i class="fas fa-tools"></i></span>
+                        <h3>Công cụ, Phần cứng & Phần mềm</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Visual Studio Code</span>
+                        <span class="skill-tag">STM32CubeMX</span>
+                        <span class="skill-tag">Keil C</span>
+                        <span class="skill-tag">Arduino IDE</span>
+                        <span class="skill-tag">Proteus</span>
+                        <span class="skill-tag">Hercules</span>
+                        <span class="skill-tag">FreeCAD</span>
+                        <span class="skill-tag">ST-Link</span>
+                        <span class="skill-tag">Logic Analyzer</span>
+                        <span class="skill-tag">Oscilloscope</span>
+                        <span class="skill-tag">USB-TTL</span>
+                        <span class="skill-tag">Multimeter</span>
+                        <span class="skill-tag">Hàn mạch điện tử cơ bản</span>
+                        <span class="skill-tag">Microsoft Office</span>
+                    </div>
                 </div>
-                <div class="skills-category card">
-                    <h3><i class="fas fa-users"></i> Kỹ năng mềm</h3>
-                    <span class="skill-tag">Quản lý dự án bằng Git</span>
-                    <span class="skill-tag">Có khả năng làm việc nhóm</span>
-                    <span class="skill-tag">Giải quyết vấn đề</span>
-                    <span class="skill-tag">Giao tiếp</span>
-                    <span class="skill-tag">Chủ động học hỏi</span>
-                    <span class="skill-tag">Đọc tài liệu tiếng Anh</span>
+
+                <div class="card skills-category">
+                    <div class="skill-cat-header">
+                        <span class="cat-icon"><i class="fas fa-users"></i></span>
+                        <h3>Kỹ năng làm việc</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git & GitHub</span>
+                        <span class="skill-tag">Làm việc nhóm</span>
+                        <span class="skill-tag">Giải quyết vấn đề</span>
+                        <span class="skill-tag">Giao tiếp</span>
+                        <span class="skill-tag">Chủ động học hỏi & lắng nghe</span>
+                        <span class="skill-tag">Đọc hiểu tài liệu tiếng Anh</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="projects">
-            <h2><i class="fas fa-project-diagram"></i> Dự án</h2>
-
-            <div class="project-item card">
-                <h3>Mạch thu phát FM </h3>
-                <p class="project-meta">Dự án môn học: Điện tử tương tự 2
-                    | Kì học 2025.2</p>
-                <p>Thiết kế, tính toán, mô phỏng, hàn mạch phát FM từ những linh kiện cơ bản.</p>
-                <p><em>Vai trò: Thiết kế, tính toán, mô phỏng, lựa chọn linh kiện, hàn mạch .</em></p>
-                <p><em>Công nghệ: Advanced Design System; Linh kiện điện tử</em></p>
-                <p class="project-links">
-                    <a href="https://drive.google.com/drive/folders/1_-C5_Vh8hADL9vK-UHYnqYJWidNXKQOl?usp=sharing" target="_blank"><i class="fab fa-google-drive"></i> Tài liệu Google Drive</a>
-                </p>
-            </div>
-            
-            <div class="project-item card">
-                <h3>Thiết bị đo chất lượng không khí </h3>
-                <p class="project-meta">Dự án cá nhân: Đồ án thiết kế I
-                    | Kì học 2025.1</p>
-                <p>Thiết kế một thiết bị giám sát chất lượng không khí di động để đo và ghi lại các thông số môi trường quan trọng theo thời gian thực. Hệ thống này thu thập chính xác nồng độ các hạt bụi (PM1.0, PM2.5, PM10), nhiệt độ, độ ẩm và áp suất khí quyển.</p>
-                <p><em>Vai trò: Tìm hiểu thực trạng, thiết kế chỉ tiêu chức năng/phi chức năng, hàn mạch, đo đạc, lập trình có phương pháp, kiểm thử và hiệu chỉnh, viết báo cáo, rút ra kinh nghiệm và bài học.</em></p>
-                <p><em>Công nghệ: MCU ESP32; Sensor PMS7003, BME280; OLED; SDCard Storage; C/C++</em></p>
-                <p class="project-links">
-                    <a href="https://drive.google.com/drive/folders/1uravQhXWnFMwTsziwty9k3QjNh3OGBkX?usp=sharing" target="_blank"><i class="fab fa-google-drive"></i> Tài liệu Google Drive</a>
-                </p>
+        <!-- DỰ ÁN -->
+        <section id="projects" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-project-diagram"></i> Dự án tiêu biểu</h2>
             </div>
 
-            <div class="project-item card">
-                <h3>Phần mềm quản lý Cyber Game</h3>
-                <p class="project-meta">Dự án nhóm môn học Kỹ thuật phần mềm ứng dụng
-                    | Kì học 2024.2</p>
-                <p>Vận dụng các kĩ năng thiết kế phần mềm như thu thập yêu cầu, phân tích hệ thống, thiết kế hệ thống, triển khai và đánh giá hệ thống để xây dựng một phần mềm quản lý Cyber Game kết nối với cơ sở dữ liệu SQL Server.</p>
-                <p><em>Vai trò: Liên kết SQL, Làm báo cáo</em></p>
-                <p><em>Công nghệ: Mô hình MCV, Java, SQL</em></p>
-                <p class="project-links">
-                    <a href="https://drive.google.com/drive/folders/1xWCxFsDlS18hnljAdB4L19LCoMB1KVCS?usp=sharing" target="_blank"><i class="fab fa-google-drive"></i> Tài liệu Google Drive</a>
-                </p>
-            </div>
+            <div class="projects-list">
+                <!-- Dự án 1: Logic Analyzer -->
+                <article class="card project-card project-card--featured">
+                    <div class="project-top">
+                        <div>
+                            <div class="project-badges">
+                                <span class="badge-featured"><i class="fas fa-star"></i> Dự án nổi bật</span>
+                                <span class="project-date">10/2026 – 12/2026</span>
+                            </div>
+                            <h3>Thiết bị Logic Analyzer 8 kênh cơ bản</h3>
+                            <p class="project-meta">Đồ án môn học Hệ thống nhúng · Đại học Bách khoa Hà Nội</p>
+                        </div>
+                    </div>
 
-            <div class="project-item card">
-                <h3>Mạch điện tử cho máy bán hàng tự động</h3>
-                <p class="project-meta">Dự án nhóm môn học Điện tử số
-                    | Kì học 2024.2</p>
-                <p>Thiết kế, xây dựng và phát triển mạch điện tử số trong máy bán hàng tự động, với các tính năng như nạp tiền theo các mệnh giá khác nhau, mua hàng trừ tiền, có thể nạp thêm tiền để mua tiếp hoặc rút tiền thừa. Tiền thừa được rút thể hiện bằng số lượng tờ tiền theo các mệnh giá khác nhau.</p>
-                <p><em>Vai trò: Lên ý tưởng, Xây dựng sơ đồ khối, Mô phỏng mạch Proteus, Kiểm tra, Làm báo cáo</em></p>
-                <p><em>Công nghệ: Máy FSM Moore, Flipflop, Bìa Karnaugh, Proteus, NE555, LED 7 thanh</em></p>
-                <p class="project-links">
-                    <a href="https://drive.google.com/drive/folders/1VgGkHnkEylO0sPpICK6S83xs8yUwIWwH?usp=sharing" target="_blank"><i class="fab fa-google-drive"></i> Tài liệu Google Drive</a>
-                </p>
-            </div>
+                    <p class="project-summary">
+                        Thiết kế và xây dựng hệ thống phân tích tín hiệu số 8 kênh giá thành thấp (firmware trên vi điều khiển STM32F1 và ứng dụng Desktop), thu thập và trực quan hóa dạng sóng số tốc độ tới 2 MHz qua USB CDC phục vụ kiểm thử, gỡ lỗi các giao thức UART, I2C, SPI và PWM.
+                    </p>
 
-            <div class="project-item card">
-                <h3>Mạch khuếch đại âm thanh</h3>
-                <p class="project-meta">Dự án nhóm môn học Lý thuyết mạch
-                    | Kì học 2024.2</p>
-                <p>Tính toán, mô phỏng và thiết kế mạch khuếch đại âm thanh cơ bản theo các tài liệu đã có sẵn.</p>
-                <p><em>Vai trò: Mô phỏng mạch Proteus, Làm báo cáo</em></p>
-                <p><em>Công nghệ: Cấu kiện điện tử, Proteus</em></p>
-                <p class="project-links">
-                    <a href="https://drive.google.com/drive/folders/1jad0iDmvs5YIt2x-C1nXB8A_g2bVlPiX?usp=sharing" target="_blank"><i class="fab fa-google-drive"></i> Tài liệu Google Drive</a>
-                </p>
-            </div>
-
-            <div class="project-item card">
-                <h3>Hệ thống quản lý vận chuyển hàng hoá</h3>
-                <p class="project-meta">Dự án nhóm môn học Kỹ thuật lập trình C/C++ | Kì học 2023.2</p>
-                <p>Xây dựng hệ thống quản lý vận chuyển hàng hoá. Có các đối tượng người gửi, người nhận, đơn hàng, người vận chuyển được liên kết với nhau; có các chức năng cơ bản như thêm, sửa, xoá, tìm kiếm, in ra các thông tin của từng đối tượng.</p>
-                <p><em>Vai trò: Lên ý tưởng, xây dựng khung chương trình chính, viết chương trình</em></p>
-                <p><em>Công nghệ: Lập trình C/C++</em></p>
-                <p class="project-links">
-                    <a href="https://drive.google.com/drive/folders/1UtelwRBMA0aDEyQxz1bWKlzHM659IDPg?usp=sharing" target="_blank"><i class="fab fa-google-drive"></i> Tài liệu Google Drive</a>
-                </p>
-            </div>
-
-            <div class="project-item card">
-                <h3>Thùng rác thông minh</h3>
-                <p class="project-meta">Dự án nhóm môn học Nhập môn kỹ thuật điện tử-viễn thông
-                    | Kì học 2023.1</p>
-                <p>Thiết kế và triển khai một hệ thống thùng rác thông minh nhằm giải quyết vấn đề quản lý rác thải hiệu quả hơn. Dự án bao gồm các giai đoạn từ đặt vấn đề, điều tra thị trường, xây dựng specification, vẽ sơ đồ khối, đến triển khai phần cứng/phần mềm và kiểm thử hệ thống. Đã áp dụng kiến thức về cảm biến và vi điều khiển trong quá trình thực hiện.</p>
-                <p><em>Vai trò: Tìm hiểu sản phẩm trên thị trường, Mô phỏng mạch Proteus, Đo đạc thông số, Làm báo cáo</em></p>
-                <p><em>Công nghệ: Arduino UNO R3, Lập trình C/C++, Cảm biến khoảng cách HC-SR04, Servo SG90, Proteus</em></p>
-                <p class="project-links">
-                    <a href="https://drive.google.com/drive/folders/1_pQZQ7mH5ML22K8BKiI68hflrxF00cb8?usp=sharing" target="_blank"><i class="fab fa-google-drive"></i>Tài liệu Google Drive</a>
-                </p>
-            </div>
-
-            </section>
-
-        <section id="experience">
-            <h2><i class="fas fa-briefcase"></i> Kinh nghiệm</h2>
-
-            <div class="exp-item card">
-                <h3>Trợ giảng STEM</h3>
-                <p><strong>Urban Lung</strong> | Hà Nội, Việt Nam</p>
-                <p>2/2026 - 4/2026</p>
-                <ul>
-                    <li>Hướng dẫn các em học sinh về vi điều khiển và cảm biến, hỗ trợ hoàn thiện dự án Urban Lung</li>
-                </ul>
-            </div>
-
-            <div class="exp-item card">
-                <h3>Trợ giảng Vật lý và Toán</h3>
-                <p><strong>Công ty MAPSTUDY</strong> | Hà Nội, Việt Nam</p>
-                <p>9/2023 - 2/2025</p>
-                <ul>
-                    <li>Giải đáp thắc mắc môn Vật lý và Toán cấp 3 cho các em học sinh.</li>
-                </ul>
-            </div>
-
-            </section>
-
-        <section id="activities">
-            <h2><i class="fas fa-running"></i> Hoạt động & Thành tựu khác</h2>
-
-            <div class="activity-item card">
-                <h3>Urban Lung Project</h3>
-                <p><strong>STEM Teaching Assistant | Kì học 2025.2</p>
-                <p>
-                    <ul>
-                    <li>Giới thiệu về vi điều khiển (ESP32) và cảm biến (bụi, nhiệt độ, độ ẩm) cho các em học sinh THPT.
-                        </li>
-                    <li>Hướng dẫn thực hành kết nối, cấu hình và đọc dữ liệu từ các cảm biến thực tế.
-                        </li>
-                    <li>Tiến hành đo đạc thực nghiệm tại các địa điểm ở Hà Nội và Lào Cai.
-                        </li>
+                    <ul class="styled-list project-bullets">
+                        <li><strong>Lấy mẫu không tốn CPU:</strong> Dùng Timer kích DMA đọc song song 8 kênh GPIO với 20 mức tần số lấy mẫu (1 Hz – 2 MHz) được tính sẵn bằng bảng LUT giúp chuyển đổi nhanh và kiểm soát sai số.</li>
+                        <li><strong>State Machine 2 chế độ theo thông lượng USB CDC:</strong> Chế độ <em>Streaming</em> (&lt; 1 MHz, DMA Circular + ping-pong buffer) và <em>Snapshot</em> (1 – 2 MHz, DMA Normal, buffer 10 KB).</li>
+                        <li><strong>Trigger phần cứng chính xác:</strong> Phối hợp ngắt ngoài (EXTI), bộ đếm timer-slave và vòng đệm hỗ trợ pre-trigger không mất mẫu.</li>
+                        <li><strong>Giao thức truyền thông hybrid &amp; Ứng dụng Desktop:</strong> Kết hợp lệnh điều khiển ASCII và gói tin nhị phân có header/payload thích ứng theo tần số; luồng nhận Serial bất đồng bộ (<code>QThread</code>), <code>PacketParser</code>, hiển thị 8 kênh mượt mà (zoom/fit, Cursor, Markers A/B edge-snap, giải mã giao thức cơ bản, lưu/mở file <code>.la</code>).</li>
+                        <li><strong>Kết quả kiểm thử:</strong> Vận hành ổn định trên cả 20 dải tần số; dạng sóng UART, I2C, SPI, PWM tạo bằng ESP32 khớp chính xác khi đối chiếu trực tiếp với Logic Analyzer thương mại.</li>
                     </ul>
-                </p>
+
+                    <div class="tech-tags">
+                        <span>STM32F1</span>
+                        <span>Embedded C</span>
+                        <span>Timer &amp; DMA</span>
+                        <span>LUT</span>
+                        <span>EXTI</span>
+                        <span>USB CDC</span>
+                        <span>State Machine</span>
+                        <span>UART / I2C / SPI / PWM</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <a href="https://github.com/vietcuber/LogicAnalyzerSTM32" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--github">
+                            <i class="fab fa-github"></i> Firmware STM32
+                        </a>
+                        <a href="https://github.com/vietcuber/LogicAnalyzerDesktop" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--github">
+                            <i class="fab fa-github"></i> Desktop App
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Dự án 2: ESP32 Air Quality -->
+                <article class="card project-card project-card--featured">
+                    <div class="project-top">
+                        <div>
+                            <div class="project-badges">
+                                <span class="badge-featured"><i class="fas fa-star"></i> Dự án nổi bật</span>
+                                <span class="project-date">10/2025 – 12/2025</span>
+                            </div>
+                            <h3>Thiết bị quan trắc không khí tiết kiệm năng lượng sử dụng ESP32</h3>
+                            <p class="project-meta">Đồ án môn học Kỹ thuật Vi xử lý · Đại học Bách khoa Hà Nội</p>
+                        </div>
+                    </div>
+
+                    <p class="project-summary">
+                        Thiết kế và hoàn thiện nguyên mẫu thiết bị đo chất lượng không khí di động dùng ESP32 và pin sạc; thu thập nồng độ bụi mịn (PM1.0, PM2.5, PM10), nhiệt độ, độ ẩm, áp suất khí quyển, hiển thị thời gian thực trên OLED và lưu trữ trên thẻ nhớ MicroSD.
+                    </p>
+
+                    <ul class="styled-list project-bullets">
+                        <li><strong>Thiết kế hệ thống &amp; lập trình đa giao thức:</strong> Xây dựng sơ đồ khối hệ thống, sơ đồ khối nguồn và tích hợp UART (PMS7003), I2C (BME280, OLED SSD1306), SPI (module thẻ nhớ MicroSD).</li>
+                        <li><strong>Tối ưu ghi thẻ &amp; 2 chế độ năng lượng:</strong> Sử dụng RAM buffer gom dữ liệu ghi theo lô để giảm tần suất truy cập thẻ SD; chế độ <em>Active</em> (đo mỗi 1 giây, ghi SD mỗi 5 phút) và <em>Deep Sleep</em> (chu kỳ 15 phút: khởi động → warm-up → đo mẫu → ghi SD → hiển thị → Deep Sleep).</li>
+                        <li><strong>Hoàn thiện &amp; kiểm thử dài hạn:</strong> Tự hàn mạch, đo kiểm thông số bằng đồng hồ vạn năng; nguyên mẫu vận hành thực tế ổn định liên tục trong 7 ngày và thu thập nhiều tập dữ liệu môi trường.</li>
+                    </ul>
+
+                    <div class="tech-tags">
+                        <span>ESP32</span>
+                        <span>C / C++</span>
+                        <span>UART</span>
+                        <span>I2C</span>
+                        <span>SPI</span>
+                        <span>Deep Sleep</span>
+                        <span>PMS7003</span>
+                        <span>BME280</span>
+                        <span>OLED SSD1306</span>
+                        <span>MicroSD</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <a href="https://github.com/vietcuber/ESP32-PMS7003-BME280-MicroSDCard-OLED" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--github">
+                            <i class="fab fa-github"></i> Mã nguồn GitHub
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1uravQhXWnFMwTsziwty9k3QjNh3OGBkX?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--drive">
+                            <i class="fab fa-google-drive"></i> Tài liệu dự án
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Dự án 3: Máy bán hàng tự động -->
+                <article class="card project-card">
+                    <div class="project-top">
+                        <div>
+                            <div class="project-badges">
+                                <span class="project-date">05/2025 – 07/2025</span>
+                            </div>
+                            <h3>Mạch điện tử cho máy bán hàng tự động</h3>
+                            <p class="project-meta">Bài tập lớn môn học Điện tử số · Đại học Bách khoa Hà Nội</p>
+                        </div>
+                    </div>
+
+                    <p class="project-summary">
+                        Thiết kế và mô phỏng hệ thống điều khiển mạch điện tử số cho máy bán hàng tự động, xử lý chính xác toàn bộ luồng giao dịch từ nhận tiền nhiều mệnh giá, cộng dồn số dư, xuất sản phẩm đến trả tiền thừa theo từng mệnh giá cụ thể.
+                    </p>
+
+                    <ul class="styled-list project-bullets">
+                        <li>Phân tích bài toán giao dịch, xây dựng sơ đồ khối hệ thống và máy trạng thái hữu hạn (FSM Moore).</li>
+                        <li>Tối giản hàm logic bằng bìa Karnaugh, thiết kế mạch tạo xung clock bằng NE555, mạch tuần tự dùng Flip-Flop và khối hiển thị LED 7 thanh; mô phỏng kiểm thử đầy đủ kịch bản trên Proteus.</li>
+                    </ul>
+
+                    <div class="tech-tags">
+                        <span>FSM Moore</span>
+                        <span>Flip-Flop</span>
+                        <span>Bìa Karnaugh</span>
+                        <span>NE555</span>
+                        <span>LED 7 thanh</span>
+                        <span>Proteus</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <a href="https://drive.google.com/drive/folders/1VgGkHnkEylO0sPpICK6S83xs8yUwIWwH?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--drive">
+                            <i class="fab fa-google-drive"></i> Tài liệu dự án
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Dự án 4: Hệ thống quản lý vận chuyển -->
+                <article class="card project-card">
+                    <div class="project-top">
+                        <div>
+                            <div class="project-badges">
+                                <span class="project-date">05/2024 – 07/2024</span>
+                            </div>
+                            <h3>Hệ thống quản lý vận chuyển hàng hóa</h3>
+                            <p class="project-meta">Bài tập lớn môn học Kỹ thuật lập trình · Đại học Bách khoa Hà Nội</p>
+                        </div>
+                    </div>
+
+                    <p class="project-summary">
+                        Xây dựng ứng dụng quản lý quy trình vận chuyển hàng hóa bằng C/C++ thuần, mô hình hóa mối quan hệ giữa người gửi, người nhận, đơn hàng và người vận chuyển nhằm rèn luyện tổ chức dữ liệu, quản lý bộ nhớ chặt chẽ và kiến trúc mô-đun.
+                    </p>
+
+                    <ul class="styled-list project-bullets">
+                        <li>Thiết kế cấu trúc dữ liệu và khóa liên kết tham chiếu chéo giữa các thực thể, đảm bảo tính toàn vẹn dữ liệu khi cập nhật hoặc xóa bản ghi.</li>
+                        <li>Xây dựng luồng điều khiển menu đa cấp, tổ chức mã nguồn theo mô-đun độc lập với đầy đủ chức năng thêm, sửa, xóa, tìm kiếm, sắp xếp và thống kê.</li>
+                    </ul>
+
+                    <div class="tech-tags">
+                        <span>C / C++</span>
+                        <span>Con trỏ &amp; Bộ nhớ</span>
+                        <span>Cấu trúc dữ liệu</span>
+                        <span>Kiến trúc mô-đun</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <a href="https://github.com/vietcuber/Shipment-Management-System" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--github">
+                            <i class="fab fa-github"></i> Mã nguồn GitHub
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1UtelwRBMA0aDEyQxz1bWKlzHM659IDPg?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--drive">
+                            <i class="fab fa-google-drive"></i> Tài liệu dự án
+                        </a>
+                    </div>
+                </article>
             </div>
 
-            <div class="activity-item card">
-                <h3>Laboratory</h3>
-                <p><strong>SPARC Lab - HUST | 9/2025 - nay</p>
-                <p>
-                    <ul>
-                     <li>Học tập và tham gia hoạt động trong Lab nghiên cứu của Đại học Bách khoa Hà Nội.
-                        </li>
-                    </ul>
-                </p>
-            </div>
+            <!-- DỰ ÁN PHỤ (MỞ RỘNG) -->
+            <div class="other-projects-wrapper">
+                <button type="button" id="toggleOtherProjects" class="btn-expand" aria-expanded="false" aria-controls="otherProjectsPanel">
+                    <i class="fas fa-layer-group"></i>
+                    <span class="btn-expand-text">Xem thêm 4 dự án phụ khác</span>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                </button>
 
-            <div class="activity-item card">
-                <h3>Chứng chỉ hoàn thành</h3>
-                <p><strong>Google for Education | 12/2025</p>
-                <p>
-                    <ul>
-                     <li>Gemini Certified University Student.
-                        </li>
-                    </ul>
-                </p>
-            </div>
+                <div id="otherProjectsPanel" class="other-projects-panel" hidden>
+                    <div class="other-projects-grid">
+                        <article class="card mini-project-card">
+                            <div class="mini-project-head">
+                                <h3>Mạch thu phát FM</h3>
+                                <span class="project-date">Kỳ 2025.2</span>
+                            </div>
+                            <p class="project-meta">Điện tử tương tự 2</p>
+                            <p>Thiết kế, tính toán, mô phỏng trên ADS, lựa chọn linh kiện và hàn mạch phát FM từ những linh kiện điện tử cơ bản.</p>
+                            <div class="tech-tags">
+                                <span>ADS</span>
+                                <span>Mạch tương tự</span>
+                                <span>Hàn mạch</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://drive.google.com/drive/folders/1_-C5_Vh8hADL9vK-UHYnqYJWidNXKQOl?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--drive">
+                                    <i class="fab fa-google-drive"></i> Tài liệu Drive
+                                </a>
+                            </div>
+                        </article>
 
-            <div class="activity-item card">
-                <h3>Chứng chỉ hoàn thành</h3>
-                <p><strong>TOEIC</strong> 730/990 | 4/2025</p>
-                <p>
-                    <ul>
-                     <li>Tiếng anh nội bộ.
-                        </li>
-                    </ul>
-                </p>
-            </div>
+                        <article class="card mini-project-card">
+                            <div class="mini-project-head">
+                                <h3>Phần mềm quản lý Cyber Game</h3>
+                                <span class="project-date">Kỳ 2024.2</span>
+                            </div>
+                            <p class="project-meta">Kỹ thuật phần mềm ứng dụng</p>
+                            <p>Phân tích, thiết kế và xây dựng phần mềm quản lý Cyber Game kết nối cơ sở dữ liệu SQL Server theo mô hình MVC. Phụ trách kết nối SQL và báo cáo.</p>
+                            <div class="tech-tags">
+                                <span>Java</span>
+                                <span>SQL Server</span>
+                                <span>MVC</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://drive.google.com/drive/folders/1xWCxFsDlS18hnljAdB4L19LCoMB1KVCS?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--drive">
+                                    <i class="fab fa-google-drive"></i> Tài liệu Drive
+                                </a>
+                            </div>
+                        </article>
 
-            <div class="activity-item card">
-                <h3>Chứng chỉ hoàn thành</h3>
-                <p><strong>Nền tảng:</strong> Microsoft Office Specialist | 9/2023</p>
-                <p>
-                    <ul>
-                     <li>Word, Excel, PowerPoint Skills.
-                        </li>
-                    </ul>
-                </p>
+                        <article class="card mini-project-card">
+                            <div class="mini-project-head">
+                                <h3>Mạch khuếch đại âm thanh</h3>
+                                <span class="project-date">Kỳ 2024.2</span>
+                            </div>
+                            <p class="project-meta">Lý thuyết mạch</p>
+                            <p>Tính toán thông số, thiết kế và mô phỏng mạch khuếch đại âm thanh cơ bản từ các cấu kiện điện tử trên Proteus.</p>
+                            <div class="tech-tags">
+                                <span>Cấu kiện điện tử</span>
+                                <span>Proteus</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://drive.google.com/drive/folders/1jad0iDmvs5YIt2x-C1nXB8A_g2bVlPiX?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--drive">
+                                    <i class="fab fa-google-drive"></i> Tài liệu Drive
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="card mini-project-card">
+                            <div class="mini-project-head">
+                                <h3>Thùng rác thông minh</h3>
+                                <span class="project-date">Kỳ 2023.1</span>
+                            </div>
+                            <p class="project-meta">Nhập môn Kỹ thuật Điện tử – Viễn thông</p>
+                            <p>Thiết kế specification, sơ đồ khối, mô phỏng Proteus và triển khai nguyên mẫu thùng rác tự động mở nắp sử dụng cảm biến siêu âm và servo.</p>
+                            <div class="tech-tags">
+                                <span>Arduino UNO R3</span>
+                                <span>C / C++</span>
+                                <span>HC-SR04</span>
+                                <span>SG90</span>
+                                <span>Proteus</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="https://drive.google.com/drive/folders/1_pQZQ7mH5ML22K8BKiI68hflrxF00cb8?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-link btn-link--drive">
+                                    <i class="fab fa-google-drive"></i> Tài liệu Drive
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
             </div>
-            
         </section>
 
+        <!-- KINH NGHIỆM -->
+        <section id="experience" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-briefcase"></i> Kinh nghiệm & Hoạt động</h2>
+            </div>
+
+            <div class="timeline">
+                <article class="card timeline-item">
+                    <div class="timeline-head">
+                        <div>
+                            <h3>Trợ giảng STEM — Dự án Urban Lung</h3>
+                            <p class="org-name">Hà Nội &amp; Lào Cai</p>
+                        </div>
+                        <span class="project-date">02/2026 – 04/2026</span>
+                    </div>
+                    <ul class="styled-list">
+                        <li>Giới thiệu về vi điều khiển (ESP32) và cảm biến (bụi mịn, nhiệt độ, độ ẩm) cho các em học sinh THPT.</li>
+                        <li>Hướng dẫn thực hành kết nối, cấu hình và đọc dữ liệu từ các cảm biến thực tế để hoàn thiện thiết bị đo.</li>
+                        <li>Trực tiếp tham gia đo đạc thực nghiệm tại các địa điểm ở Hà Nội và Lào Cai.</li>
+                    </ul>
+                </article>
+
+                <article class="card timeline-item">
+                    <div class="timeline-head">
+                        <div>
+                            <h3>Trợ giảng Vật lý và Toán</h3>
+                            <p class="org-name">Công ty MAPSTUDY · Hà Nội, Việt Nam</p>
+                        </div>
+                        <span class="project-date">09/2023 – 02/2025</span>
+                    </div>
+                    <ul class="styled-list">
+                        <li>Hỗ trợ giải đáp thắc mắc và củng cố kiến thức môn Vật lý, Toán cấp THPT cho học sinh.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- CHỨNG CHỈ -->
+        <section id="certificates" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-certificate"></i> Chứng chỉ</h2>
+            </div>
+
+            <div class="cert-grid">
+                <div class="card cert-card">
+                    <div class="cert-icon"><i class="fas fa-language"></i></div>
+                    <h3>TOEIC 730 / 990</h3>
+                    <p class="cert-issuer">Trung tâm Ngoại ngữ CLC HUST</p>
+                    <p class="cert-meta">15/04/2025 · Tiếng Anh nội bộ</p>
+                </div>
+
+                <div class="card cert-card">
+                    <div class="cert-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Gemini Certified University Student</h3>
+                    <p class="cert-issuer">Google for Education</p>
+                    <p class="cert-meta">12/2025 · Chứng chỉ hoàn thành</p>
+                </div>
+
+                <div class="card cert-card">
+                    <div class="cert-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Microsoft Office Specialist</h3>
+                    <p class="cert-issuer">Microsoft (MOS)</p>
+                    <p class="cert-meta">09/2023 · Word, Excel, PowerPoint</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2026 Nguyễn Việt Anh. Được xây dựng với đam mê và kỹ năng.</p>
+        <div class="container footer-content">
+            <p>&copy; 2026 Nguyễn Việt Anh · Kỹ thuật Điện tử – Viễn thông, ĐH Bách khoa Hà Nội.</p>
+            <a href="#top" class="back-to-top" aria-label="Lên đầu trang">
+                <i class="fas fa-arrow-up"></i> Lên đầu trang
+            </a>
         </div>
     </footer>
 
-    </body>
+    <script>
+        // Mở rộng / thu gọn dự án phụ
+        const toggleBtn = document.getElementById('toggleOtherProjects');
+        const otherPanel = document.getElementById('otherProjectsPanel');
+        const toggleText = toggleBtn.querySelector('.btn-expand-text');
+
+        toggleBtn.addEventListener('click', () => {
+            const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+            toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+            otherPanel.hidden = isExpanded;
+            toggleText.textContent = isExpanded
+                ? 'Xem thêm 4 dự án phụ khác'
+                : 'Thu gọn dự án phụ';
+        });
+
+        // Highlight mục navbar theo vị trí cuộn trang
+        const sections = document.querySelectorAll('main section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const setActiveLink = (id) => {
+            navLinks.forEach((link) => {
+                link.classList.toggle('active', id && link.getAttribute('href') === `#${id}`);
+            });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (window.scrollY < 180) {
+                setActiveLink(null);
+                return;
+            }
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    setActiveLink(entry.target.getAttribute('id'));
+                }
+            });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+
+        sections.forEach((sec) => observer.observe(sec));
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY < 180) {
+                setActiveLink(null);
+            }
+        }, { passive: true });
+    </script>
+</body>
 </html>
-
-
-
-
